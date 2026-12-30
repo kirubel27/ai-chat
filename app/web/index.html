@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Chat</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="lib/xterm.css">
+<link rel="stylesheet" href="style.css">
+<script src="lib/marked.js" defer></script>
+<script src="lib/purify.js" defer></script>
+<script src="lib/highlight.js" defer></script>
+<script src="lib/xterm.js" defer></script>
+<script src="lib/fit.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<aside id="side">
+  <button id="new" class="btn wide"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>New chat</button>
+  <nav id="list" aria-label="Your chats"></nav>
+  <button id="about-btn" class="btn wide">Memory and instructions</button>
+  <section id="gpu" aria-live="polite">
+    <div class="gpu-row"><span id="lamp"></span><div><strong id="gpu-title">Checking the GPU</strong><p id="gpu-line"></p></div></div>
+    <div id="models" role="group" aria-label="Model"></div>
+    <button id="gpu-btn" class="btn wide" hidden></button>
+  </section>
+</aside>
+<div id="shade"></div>
+<main>
+  <header>
+    <button id="menu" class="icon" aria-label="Show your chats"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+    <h1 id="title"></h1>
+    <button id="term-btn" class="btn" aria-expanded="false" aria-controls="term"><svg viewBox="0 0 20 20"><path d="M4 6l4 4-4 4M10 15h6"/></svg>Terminal</button>
+    <label class="switch"><input id="ask" type="checkbox" role="switch" checked><span class="track"></span><span id="ask-text">Ask before running commands</span></label>
+  </header>
+  <div id="view"><div id="scroll"><div id="thread"></div></div>
+  <button id="down" class="icon" aria-label="Go to the newest message" hidden><svg viewBox="0 0 20 20"><path d="M10 4v12M5 11l5 5 5-5"/></svg></button>
+  </div>
+  <section id="term" aria-label="Terminal" hidden>
+    <div id="term-grip" role="separator" aria-orientation="horizontal" aria-label="Terminal size" tabindex="0"></div>
+    <div class="term-bar">
+      <strong>Terminal</strong>
+      <button id="term-split" class="btn">Split</button>
+      <button id="term-pin" class="btn">Pin left</button>
+      <button id="term-full" class="btn">Full size</button>
+      <button id="term-hide" class="btn">Hide</button>
+    </div>
+    <div id="term-panes"></div>
+  </section>
+  <footer>
+      <div id="notice" role="status" hidden></div>
+    <form id="form">
+      <textarea id="text" rows="1" placeholder="Ask a question or give a task" aria-label="Your message"></textarea>
+      <button id="send" class="round" aria-label="Send"><svg viewBox="0 0 20 20"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button>
+      <button id="stop" type="button" class="round" aria-label="Stop" hidden><svg viewBox="0 0 20 20"><rect x="6" y="6" width="8" height="8" rx="1.5"/></svg></button>
+    </form>
+  </footer>
+</main>
+<dialog id="ask-dialog">
+  <form method="dialog"><h2 id="dlg-title"></h2><p id="dlg-text"></p>
+    <input id="dlg-input" maxlength="80" aria-label="Name" hidden>
+    <div class="row end"><button class="btn" value="no">Cancel</button><button id="dlg-ok" class="btn main" value="yes"></button></div></form>
+</dialog>
+<dialog id="about" aria-labelledby="about-title">
+  <form id="about-form"><h2 id="about-title">Memory and instructions</h2>
+    <label for="about-rules">Your instructions</label><p>What it should always do. It reads this at the start of every chat.</p>
+    <textarea id="about-rules" rows="5" placeholder="Example: Answer in short sentences."></textarea>
+    <label for="about-memory">What it remembers</label><p>It adds to this itself. Change or delete any line.</p>
+    <textarea id="about-memory" rows="8" placeholder="Nothing yet. Tell it something like: remember that my shop closes at 8."></textarea>
+    <p id="about-error" class="bad" role="alert" hidden></p>
+    <div class="row end"><button id="about-no" type="button" class="btn">Cancel</button><button class="btn main">Save</button></div></form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+# yours alone: never commit these
+notebook
+key
+chats/
+memory.md
+instructions.md
+*.log

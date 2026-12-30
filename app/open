@@ -1,0 +1,4 @@
+#!/bin/bash
+# Open AI Chat in its own window.
+for _ in $(seq 50); do curl -s -o /dev/null http://127.0.0.1:8787/ && break; sleep 0.2; done
+open -na "Google Chrome" --args --app="http://127.0.0.1:8787/open?k=$(cat "$HOME/.local/share/ai-chat/key")"

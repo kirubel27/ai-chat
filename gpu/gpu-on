@@ -1,0 +1,7 @@
+#!/bin/bash
+export SSL_CERT_FILE="$("$HOME/.local/share/uv/tools/molab-cli/bin/python" -c "import certifi; print(certifi.where())")"
+export MOLAB_CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+# Turn the GPU model on (up to 12 hours). The first start of a session downloads about 81 GB.
+#   ~/molab/gpu-on          the usual model (qwen)
+#   ~/molab/gpu-on hermes   another one; the names are in setup_llama.py
+exec "$HOME/.local/share/uv/tools/molab-cli/bin/python" "$(dirname "$(readlink -f "$0")")/gpu_on.py" "$@"

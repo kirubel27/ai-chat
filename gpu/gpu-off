@@ -1,0 +1,5 @@
+#!/bin/bash
+export SSL_CERT_FILE="$("$HOME/.local/share/uv/tools/molab-cli/bin/python" -c "import certifi; print(certifi.where())")"
+export MOLAB_CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+# Turn the GPU machine off now.
+exec "$HOME/.local/bin/molab" stop "${MOLAB_NB:-$(cat "$HOME/molab/notebook")}"
